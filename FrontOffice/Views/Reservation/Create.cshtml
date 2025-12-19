@@ -1,0 +1,84 @@
+﻿@model location_de_voitures_client.Models.ReservationFormData
+
+@{
+ViewData["Title"] = "Créer une réservation";
+var vehicules = ViewBag.Vehicules as List<location_de_voiture_.net.Shared.Models.Car>;
+int? selectedId = ViewBag.SelectedVehiculeId as int?;
+}
+
+<div class="conteneur">
+    <div style="background-image: url('@Url.Content("~/bg_hero2.jpg")'); background-size: cover; background-position: center; width: 100%; height:50vh"></div>
+
+    <form method="post" asp-controller="Reservation" asp-action="CreateReservation"
+          class="position-absolute"
+          style="background-color: white; width: 80%; padding: 20px 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); top:40vh; left:10vw; border-radius: 15px;">
+
+        <h2 style="font-size: 24px; font-weight: bold; text-align: center; margin-bottom: 4vh;">
+            Louez votre véhicule
+        </h2>
+
+        @if (!selectedId.HasValue)
+        {
+        <label style="font-size:14px; font-weight:bold; margin-bottom:10px;">Choisissez un modèle</label>
+        <select id="model-select" style="width:100%; height:6vh; border-radius:10px; margin-bottom:20px; padding:5px;">
+            <option value="none" selected disabled>Sélectionnez un modèle</option>
+            @foreach(var v in vehicules)
+            {
+            <option value="@v.CarId">@v.Brand @v.Model</option>
+            }
+        </select>
+        }
+
+        @* name matches the controller parameter 'vehicule_id' *@
+        <input type="hidden" name="vehicule_id" id="vehicule-id" value="@selectedId" />
+
+        <div class="row gx-3 gy-3 mb-4" id="cards-container">
+            @foreach(var v in vehicules)
+            {
+                var displayStyle = selectedId.HasValue && v.CarId == selectedId ? "block" : "none";
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="vehicule-card p-2" data-id="@v.CarId"
+                         style="display:@displayStyle; border:1px solid #ddd; border-radius:10px; cursor:pointer; background:#fafafa;">
+                        <img src="@(string.IsNullOrEmpty(v.ImagePath) ? Url.Content("~/default_vehicule.png") : v.ImagePath)" style="width:100%; height:100px; object-fit:cover; border-radius:8px;">
+                        <h5 style="font-size:16px; margin-top:10px;">@v.Brand @v.Model</h5>
+                        <p style="font-size:13px; color:gray;">@v.DailyPrice € / jour</p>
+                    </div>
+                </div>
+            }
+        </div>
+        
+        <input type="hidden" name="price" id="total-price-input" value="0" />
+
+        <div class="d-flex justify-content-between">
+            <div style="width:45%;">
+                <label style="font-size:14px; font-weight:bold;">Date de début</label>
+                <input type="datetime-local" name="date_start" required style="width:100%; height:8vh; border-radius:10px; border-width:1px; margin-bottom:3vh; padding:10px;">
+            </div>
+            <div style="width:45%;">
+                <label style="font-size:14px; font-weight:bold;">Date de fin</label>
+                <input type="datetime-local" name="date_finish" required style="width:100%; height:8vh; border-radius:10px; border-width:1px; margin-bottom:3vh; padding:10px;">
+            </div>
+        </div>
+
+        
+        <button type="submit" class="button-form" style="width:100%; height:7vh; ">
+            Envoyer la demande de réservation
+        </button>
+    </form>
+</div>
+
+<script>
+    const select = document.getElementById('model-select');
+    const cards = document.querySelectorAll('.vehicule-card');
+    const hiddenInput = document.getElementById('vehicule-id');
+
+    if(select){
+        select.addEventListener('change', () => {
+            const selectedId = select.value;
+            cards.forEach(card => {
+                card.style.display = (card.dataset.id === selectedId) ? "block" : "none";
+            });
+            hiddenInput.value = selectedId;
+        });
+    }
+</script>

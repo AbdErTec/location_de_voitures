@@ -1,0 +1,255 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.links {
+  position: relative;         
+  text-decoration: none;      
+  color: #c8c8c8;
+  transition: color 0.3s;     
+}
+
+.links::after {
+  content: "";                
+  position: absolute;
+  left: 0;
+  bottom: 0px;               
+  width: 0%;                  
+  height: 3px;                
+  background-color: #ffffff;     
+  transition: width 0.3s ease;
+}
+
+.links:hover::after {
+  width: 100%;                
+}
+.conteneur {
+  /*padding-top: 80px;   !* if needed for navbar *!*/
+  /*margin: 0 20px*/
+  
+}
+.navbar .nav-link {
+  color: white !important;
+}
+
+.navbar .dropdown-menu a.dropdown-item {
+  color: black !important; /* keep dropdown readable */
+}
+
+.vehicle-tabs {
+  gap: 10px;
+}
+
+.vehicle-tabs .tab {
+  border: none;
+  padding: 10px 20px;
+  background: #F5F5F7;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.vehicle-tabs .tab.active {
+  background: #303030;
+  color: white;
+}
+
+.vehicle-tabs .tab:hover {
+  transform: translateY(-1px);
+}
+
+.carte:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+.trash:hover {
+  transform: scale(1.2);
+ transition: 0.5s ease; 
+}
+ 
+.button-hero, .button-form, .button-delete {
+  font-size: 15px;
+  text-decoration: none;
+  /*max-height: auto;*/
+}
+
+
+.button-hero, .button-register{
+  padding: 9px 20px;
+  background: transparent;
+  border-color: white;
+  text-decoration: none;
+  border-style: solid;
+  border-width: 1px;
+  border-color: white;
+  
+  
+}
+
+.button-register:hover{
+  transform: scale(0.95);
+  transition: 0.3s ease;
+}
+
+.button-register:active{
+  transform: scale(1.2);
+  transition: 0.5s ease;
+}
+.button-hero:hover{
+  color: black !important;
+  background: white !important; 
+  transition: background 0.3s ease;
+}
+/*.button-register{*/
+/*  padding: 9px 20px;*/
+
+/*  background: #121212;*/
+/*  border-style: solid;*/
+/*  border-width: thin;*/
+
+/*  border-color: white !important;*/
+/*  color: black !important;*/
+
+/*}*/
+
+.button-form, .button-delete{
+  padding: 9px 20px;
+  
+  background: #cacaca;
+  border-style: solid;
+  border-width: thin;
+  
+  border-color: black !important;
+  color: black !important;
+
+}
+.button-form:hover{
+  color: white !important;
+  border-style: solid;
+  border-width: thin;
+  background: black !important;
+  transition: background 0.3s ease;
+}
+
+.button-delete:hover{
+  color: white !important;
+  border-style: solid;
+  border-width: thin;
+  background: red !important;
+  transition: background 0.3s ease;
+}
+
+
+.profile-card {
+  width: 360px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ddd;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.username {
+  margin-top: 20px;
+  margin-bottom: 5px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.role {
+  color: #777;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.info-list {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.info-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.info-item span {
+  font-weight: bold;
+}
+
+.edit-btn {
+  margin-top: 5px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #007bff;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-btn:hover {
+  background: #0062d2;
+}
+#errorLogin ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+#errorLogin ul li {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+
+/*[asp-validation-summary] li {*/
+/*  list-style: none;*/
+/*  margin-left: 0;*/

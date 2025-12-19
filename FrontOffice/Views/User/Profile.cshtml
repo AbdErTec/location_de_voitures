@@ -1,0 +1,137 @@
+﻿@model location_de_voitures_client.Models.ProfileData
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="container mt-5">
+    <div class="d-flex flex-column justify-content-between mt-3">
+        <div class="d-flex align-items-center">
+            <div style="width: 15%">
+                <img src="@Url.Content("~/avatar.png")" style="width: 100%;" alt="User">
+            </div>
+
+            <div class="ms-5 h-100 d-flex flex-column align-items-center justify-content-between">
+                <div class="mb-2 d-flex flex-column align-items-start">
+                    <h2 class="username">@Model.user.FirstName @Model.user.LastName</h2>
+                    <p class="text-muted">@Model.user.Email</p> 
+
+                    <div>
+                        <a data-bs-toggle="modal" data-bs-target="#modifierProfileModal" class="btn btn-dark">Modifier Profil</a>
+                        <a asp-action="MesReservations" asp-controller="Reservation" class="btn btn-outline-dark">Mes réservations</a>
+                        <a asp-controller="User" asp-action="DeleteUser" class="btn btn-danger" onclick="return confirm('Supprimer définitivement ?')">Supprimer compte</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal fade" id="modifierProfileModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <form method="post" asp-controller="User" asp-action="UpdateProfile" class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" style="font-weight: bold">Modifier Profil</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label class="form-label">Nom</label>
+                                <input type="text" name="user.FirstName" class="form-control" value="@Model.user.FirstName" required />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" name="user.LastName" class="form-control" value="@Model.user.LastName" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="user.Email" class="form-control" value="@Model.user.Email" required />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Téléphone</label>
+                                <input type="text" name="phone" class="form-control" placeholder="06..." required />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">CIN</label>
+                                <input type="text" name="cin" class="form-control" placeholder="AB123456" required />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Nouveau mot de passe</label>
+                                <input type="password" name="user.PasswordHash" class="form-control" value="@Model.user.PasswordHash" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="pt-5">
+            <h4>Historique des réservations</h4>
+            <table class="table table-hover mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Début</th>
+                        <th>Fin</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.reservations == null || !Model.reservations.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">Aucune réservation trouvée.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var res in Model.reservations)
+                        {
+                            <tr>
+                                <td>#@res.RentalId</td>
+                                <td>@res.StartDate.ToString("dd/MM/yyyy")</td>
+                                <td>@res.EndDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <span class="badge @(res.Status == "Pending" ? "bg-warning" : "bg-success")">@res.Status</span>
+                                </td>
+                                <td>
+                                    @if (res.StartDate > DateTime.Now)
+                                    {
+                                        <button class="btn btn-sm btn-outline-danger delete-reservation" data-id="@res.RentalId">
+                                            Annuler
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    var isError = TempData["Message"].ToString().ToLower().Contains("erreur");
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast show align-items-center text-white @(isError ? "bg-danger" : "bg-success") border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">@TempData["Message"]</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    document.querySelectorAll('.delete-reservation').forEach(el => {
+        el.addEventListener('click', function () {
+            const id = this.getAttribute('data-id');
+            if (confirm("Annuler cette réservation ?")) {
+                window.location.href = '/Reservation/DeleteReservation/' + id;
+            }
+        });
+    });
+</script>

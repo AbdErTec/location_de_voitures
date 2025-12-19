@@ -1,0 +1,78 @@
+﻿<Window x:Class="location_de_voiture.BackOffice.Views.adminViews.CarForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter une Voiture" Height="650" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        
+        <TextBlock x:Name="TxtTitle" Grid.Row="0" Text="AJOUTER UNE VOITURE" 
+                  FontSize="20" FontWeight="Bold" 
+                  Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        
+        <StackPanel Grid.Row="1">
+            
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Marque:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtBrand" Height="30" Padding="5"/>
+            </StackPanel>
+
+           
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Modèle:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtModel" Height="30" Padding="5"/>
+            </StackPanel>
+
+
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Année:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtYear" Height="30" Padding="5"/>
+            </StackPanel>
+
+            
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Plaque d'immatriculation:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtLicensePlate" Height="30" Padding="5"/>
+            </StackPanel>
+
+            
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Statut:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CmbStatus" Height="30" Padding="5"/>
+            </StackPanel>
+
+            
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Tarif journalier:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="TxtDailyPrice" Height="30" Padding="5"/>
+            </StackPanel>
+
+         
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock Text="Image:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="BtnSelectImage" Content="Choisir..." Width="100" Height="30" Click="BtnSelectImage_Click"/>
+                    <TextBlock x:Name="TxtImagePath" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Image x:Name="ImgPreview" Height="150" Margin="0,5,0,0" Stretch="Uniform"/>
+            </StackPanel>
+        </StackPanel>
+
+       
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                   HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="BtnSave" Content="Enregistrer" Width="100" Height="35" 
+                   Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="BtnCancel" Content="Annuler" Width="100" Height="35" 
+                   Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+

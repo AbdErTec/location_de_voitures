@@ -1,0 +1,87 @@
+﻿<Page x:Class="location_de_voiture.BackOffice.Views.adminViews.CarsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:location_de_voiture.BackOffice.Views.adminViews"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:adminViews="clr-namespace:location_de_voiture.BackOffice.Views.adminViews">
+
+    <Page.Resources>
+        <adminViews:ImagePathConverter x:Key="ImagePathConverter"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+           
+            <RowDefinition Height="Auto"/>
+         
+            <RowDefinition Height="*"/>
+            
+            <RowDefinition Height="Auto"/>
+            
+        </Grid.RowDefinitions>
+
+      
+        <TextBlock Grid.Row="0" Text="GESTION DES VOITURES" 
+                   FontSize="30" FontWeight="Bold" Foreground="#2C3E50"
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center"  Margin="0,0,0,20">
+            
+            <Grid Width="200" Height="30" Margin="0,0,10,0">
+                <TextBox x:Name="TxtSearch" TextChanged="TxtSearch_TextChanged"/>
+                <TextBlock Text="Rechercher par marque ou modèle" 
+                           Foreground="Gray" Margin="5,0,0,0" VerticalAlignment="Center"
+                           IsHitTestVisible="False"
+                           Visibility="{Binding Text.IsEmpty, ElementName=TxtSearch, Converter={StaticResource BoolToVis}}"/>
+            </Grid>
+
+            
+            <ComboBox x:Name="CmbFilterStatus" Width="150" Height="30" SelectionChanged="CmbFilterStatus_SelectionChanged" Margin="0,0,250,0">
+                <ComboBoxItem Content="Tous" IsSelected="True"/>
+                <ComboBoxItem Content="Available"/>
+                <ComboBoxItem Content="Rented"/>
+                <ComboBoxItem Content="Maintenance"/>
+            </ComboBox>
+
+            
+            <Button x:Name="BtnAdd" Content="+ Ajouter" Width="120" Height="35" 
+                    Click="BtnAdd_Click" Foreground="White" FontWeight="Bold" Background="CadetBlue"/>
+        </StackPanel>
+
+      
+        <DataGrid Grid.Row="2" x:Name="DgCars" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  SelectionMode="Single" CanUserSortColumns="True">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Image" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding [ImagePath], Converter={StaticResource ImagePathConverter}}" 
+                                   Height="60" Width="100" Stretch="Uniform"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="ID" Binding="{Binding [CarId]}" Width="50"/>
+                <DataGridTextColumn Header="Marque" Binding="{Binding [Brand]}" Width="*"/>
+                <DataGridTextColumn Header="Modèle" Binding="{Binding [Model]}" Width="*"/>
+                <DataGridTextColumn Header="Année" Binding="{Binding [Year]}" Width="80"/>
+                <DataGridTextColumn Header="Plaque" Binding="{Binding [LicensePlate]}" Width="120"/>
+                <DataGridTextColumn Header="Statut" Binding="{Binding [Status]}" Width="100"/>
+                <DataGridTextColumn Header="Tarif/jour (MAD)" Binding="{Binding [DailyPrice], StringFormat='{}{0:F2}'}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button x:Name="BtnPrevPage" Content="⬅ Précédent" Width="100" Height="30" Click="BtnPrevPage_Click"/>
+            <TextBlock x:Name="TxtPageInfo" Margin="10,0" VerticalAlignment="Center"/>
+            <Button x:Name="BtnNextPage" Content="Suivant ➡" Width="100" Height="30" Click="BtnNextPage_Click"/>
+            <Button x:Name="BtnEdit" Content="Modifier" Width="120" Height="35" Margin="20,0,10,0" Click="BtnEdit_Click" 
+                    FontWeight="Bold" Foreground="White" Background="Orange"/>
+            <Button x:Name="BtnDelete" Content="Supprimer" Width="120" Height="35" Click="BtnDelete_Click" 
+                    FontWeight="Bold" Foreground="White" Background="Red"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<location_de_voiture_.net.Shared.Models.Rental>
+@{
+    ViewData["Title"] = "Mes Reservations";
+}
+
+<div class="conteneur">
+    <div style="margin: 30px 40px">
+        <h2>Mes reservations</h2>
+        
+        <div class="pt-3">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Date debut</th>
+                    <th scope="col">Date fin</th>
+                    <th scope="col">Prix Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucune réservation effectuée.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <th scope="row">@r.RentalId</th>
+                            <td>@r.StartDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@r.EndDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@r.TotalAmount €</td>
+                            <td>
+                                @if (r.Status == "Pending") { <span class="badge bg-warning">En attente</span> }
+                                else if (r.Status == "Active") { <span class="badge bg-success">Confirmée</span> }
+                                else if (r.Status == "Cancelled") { <span class="badge bg-danger">Annulée</span> }
+                                else { <span class="badge bg-secondary">@r.Status</span> }
+                            </td>
+                            <td>
+                                @if (r.Status == "Pending" && r.StartDate > DateTime.Now)
+                                {
+                                    <button type="button" class="btn btn-link text-danger delete-reservation p-0"
+                                            data-id="@r.RentalId" title="Annuler">
+                                        <img src="@Url.Content("~/bin.png")" style="width: 20px; height: 20px;">
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>    
+        </div> 
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.delete-reservation').forEach(el => {
+        el.addEventListener('click', function () {
+            const id = this.getAttribute('data-id');
+            if (confirm("Voulez-vous vraiment annuler cette réservation ?")) {
+                window.location.href = '/Reservation/DeleteReservation/' + id;
+            }
+        });
+    });
+</script>

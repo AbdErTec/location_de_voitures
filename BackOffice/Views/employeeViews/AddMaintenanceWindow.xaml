@@ -1,0 +1,114 @@
+﻿<Window x:Class="location_de_voiture.BackOffice.Views.employeeViews.AddMaintenanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="➕ Planifier un Entretien" 
+        Height="550" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20" CornerRadius="5" Margin="0,0,0,15">
+            <TextBlock Text="➕ Planifier un Entretien" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Formulaire -->
+        <Border Grid.Row="1" Background="White" Padding="20" CornerRadius="5" Margin="0,0,0,15">
+            <StackPanel>
+                <!-- Sélection de la voiture -->
+                <TextBlock Text="Véhicule *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbCar" 
+                          FontSize="14" 
+                          Padding="8"
+                          Margin="0,0,0,15"
+                          DisplayMemberPath="Display"
+                          SelectedValuePath="CarId"/>
+
+                <!-- Type d'entretien -->
+                <TextBlock Text="Type d'entretien *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbMaintenanceType" 
+                          FontSize="14" 
+                          Padding="8"
+                          Margin="0,0,0,15">
+                    <ComboBoxItem Content="Révision générale" IsSelected="True"/>
+                    <ComboBoxItem Content="Vidange"/>
+                    <ComboBoxItem Content="Changement pneus"/>
+                    <ComboBoxItem Content="Freins"/>
+                    <ComboBoxItem Content="Climatisation"/>
+                    <ComboBoxItem Content="Batterie"/>
+                    <ComboBoxItem Content="Réparation"/>
+                    <ComboBoxItem Content="Contrôle technique"/>
+                    <ComboBoxItem Content="Autre"/>
+                </ComboBox>
+
+                <!-- Description -->
+                <TextBlock Text="Description" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtDescription" 
+                         FontSize="14" 
+                         Padding="8"
+                         Height="80"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         Margin="0,0,0,15"/>
+
+                <!-- Date prévue -->
+                <TextBlock Text="Date prévue *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <DatePicker x:Name="dpScheduledDate" 
+                            FontSize="14" 
+                            Padding="8"
+                            Margin="0,0,0,15"/>
+
+                <!-- Kilométrage -->
+                <TextBlock Text="Kilométrage actuel (km)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtMileage" 
+                         FontSize="14" 
+                         Padding="8"
+                         Margin="0,0,0,15"
+                         Text="0"/>
+
+                <!-- Coût estimé -->
+                <TextBlock Text="Coût estimé (MAD)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtCost" 
+                         FontSize="14" 
+                         Padding="8"
+                         Text="0.00"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Boutons -->
+        <StackPanel Grid.Row="2" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right">
+            <Button Content="💾 Enregistrer" 
+                    Click="BtnSave_Click"
+                    Style="{StaticResource ButtonStyle}"
+                    Background="#27AE60"
+                    Width="150"/>
+            <Button Content="❌ Annuler" 
+                    Click="BtnCancel_Click"
+                    Style="{StaticResource ButtonStyle}"
+                    Background="#95A5A6"
+                    Width="120"/>
+        </StackPanel>
+    </Grid>
+</Window>

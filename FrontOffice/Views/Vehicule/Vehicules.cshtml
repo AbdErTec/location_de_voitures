@@ -1,0 +1,93 @@
+﻿@model IEnumerable<location_de_voiture_.net.Shared.Models.Car>
+@{
+    ViewData["Title"] = "Vehicules";
+}
+
+<div class="conteneur" style="background-color: ghostwhite; min-height: 100vh;">
+    <div style="padding-top: 10vh">
+        
+        <div style="text-align:center;">
+            <h1 style="font-weight: 700; font-size: 32px;">Sélectionnez un type</h1>
+        </div>
+
+        <div class="vehicle-tabs d-flex justify-content-center mt-4">
+            <button class="tab btn btn-outline-dark mx-1 active" data-type="all">Tous</button>
+            <button class="tab btn btn-outline-dark mx-1" data-type="Sedan">Sedan</button>
+            <button class="tab btn btn-outline-dark mx-1" data-type="Cabriolet">Cabriolet</button>
+            <button class="tab btn btn-outline-dark mx-1" data-type="Pickup">Pickup</button>
+            <button class="tab btn btn-outline-dark mx-1" data-type="SUV">SUV</button>
+        </div>
+
+        <div class="container-fluid" style="padding: 30px 40px">
+            <div class="row gx-3 gy-3" id="vehicle-grid">
+                @foreach (var v in Model)
+                {
+                    @* Added data-category for filtering and updated properties *@
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3 vehicle-item" data-category="@v.Status">
+                        <div class="carte p-3" style="background-color: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            
+                            <div>
+                                <p style="background-color: #cecdd1; display: inline-block; font-size: 12px; padding: 4px 8px; border-radius: 4px; font-weight: bold;">
+                                    @v.Status
+                                </p>
+                            </div>
+
+                            <div class="d-flex flex-row justify-content-between">
+                                <div>
+                                    <h5 class="mb-0">@v.Model</h5>
+                                    <p class="text-secondary" style="font-size: 14px">@v.Brand</p>
+                                </div>
+                                <h5 class="text-primary">@v.DailyPrice DH/j</h5>
+                            </div>
+
+                            <img class="img-fluid my-3" 
+                                 src="@(string.IsNullOrEmpty(v.ImagePath) ? Url.Content("~/default_vehicule.png") : v.ImagePath)" 
+                                 alt="Car image" style="height: 150px; object-fit: contain; width: 100%;"/>
+
+                            <a asp-action="Index" asp-controller="Reservation" asp-route-id="@v.CarId" 
+                               class="btn btn-dark w-100" style="border-radius: 8px;">
+                                Demander une réservation
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        
+        @if (TempData["Message"] != null)
+        {
+            var classe = TempData["Message"].ToString().ToLower().Contains("erreur") ? "text-bg-danger" : "text-bg-success";
+            <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                <div class="toast show align-items-center @classe border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">@TempData["Message"]</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Simple filter logic
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            // UI Update
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active', 'btn-dark'));
+            this.classList.add('active', 'btn-dark');
+
+            const type = this.getAttribute('data-type').toLowerCase();
+            const items = document.querySelectorAll('.vehicle-item');
+
+            items.forEach(item => {
+                const itemType = item.getAttribute('data-category').toLowerCase();
+                if (type === 'all' || itemType === type) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,77 @@
+﻿@model location_de_voitures_client.Models.LoginFormData
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Connexion";
+
+    if (HttpContextAccessor.HttpContext.Session.GetString("user") != null)
+    {
+        <script>window.location.href = '@Url.Action("Index", "Home")';</script>
+    }
+}
+
+<div class="conteneur text-light" style="
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    background-image: url('@Url.Content("~/bg_login2.jpg")');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+">
+
+    <!-- OVERLAY GOES BEHIND -->
+    <div style="
+        position: absolute;
+        inset: 0;
+        background: rgba(60, 60, 60, 0.4);
+        /*backdrop-filter: blur(2px);*/
+        z-index: 0;
+    "></div>
+
+    <!-- ALL YOUR CONTENT MUST BE ABOVE -->
+    <div class="d-flex flex-row justify-content-around"
+         style="padding-top: 15vh; margin: 0 10vw; position: relative; z-index: 1;">
+        
+        <div class="position-relative" style="width: 40vw; border-radius: 0px; z-index: 1;">
+            <div class="position-absolute top-0">
+                <h1 style="font-family: 'Montserrat'; font-weight: bold; font-size: 48px; max-width: 60%;">
+                    Bienvenue à nouveau
+                </h1>
+            </div>
+        </div>
+
+        <div style="width: 30vw; position: relative; z-index: 1;">
+            <form method="post" asp-action="HandleLogin" asp-controller="Auth">
+                <h3 class="text-center mb-4"
+                    style="font-weight: 700;">Connexion</h3>
+
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600;">Email</label>
+                    <input type="email" asp-for="email" class="form-control" placeholder="Entrez votre email"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600;">Mot de passe</label>
+                    <input type="password" asp-for="mdp" class="form-control" placeholder="Votre mot de passe"/>
+                </div>
+
+                @* <div class="form-check mb-3"> *@
+                @*     <input class="form-check-input" type="checkbox" id="rememberMe"/> *@
+                @*     <label class="form-check-label" for="rememberMe">Se souvenir de moi</label> *@
+                @* </div> *@
+                <div id="errorLogin" asp-validation-summary="All" style="font-style: italic; color: red; text-align: center; text-decoration: none; list-style: none"></div>
+
+                <button type="submit" class="button-form w-100 py-2" style="font-weight: 600;">
+                    Connexion
+                </button>
+
+                <div class="mt-3">
+                    <span>Pas de compte ?</span>
+                    <a asp-controller="Auth" asp-action="Register" style="font-weight: 600;">Créer un compte</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

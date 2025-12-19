@@ -1,0 +1,50 @@
+﻿<Window x:Class="location_de_voiture.BackOffice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Administration - Gestion de location de voitures" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="#2C3E50" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" VerticalAlignment="Top">
+                    <TextBlock Text="MENU ADMIN" Foreground="White" FontSize="20" FontWeight="Bold" 
+                               Margin="0,40,0,40" HorizontalAlignment="Center"/>
+
+                    <Button x:Name="BtnDashboard" Content="📊 Dashboard" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnDashboard_Click"/>
+
+                    <Button x:Name="BtnCars" Content="🚗 Gérer les voitures" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnCars_Click"/>
+
+                    <Button x:Name="BtnEmployees" Content="👥 Gérer les employés" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnEmployees_Click"/>
+
+                    <Button x:Name="BtnClients" Content="👥 Gérer les clients" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnClients_Click"/>
+
+                    <Button x:Name="BtnImportExport" Content="💾 Exporter les données" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnExport_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Bottom" Margin="0, 20, 0, 0">
+                    <Separator Margin="0,0,0,30" Background="#34495E"/>
+
+                    <Button x:Name="BtnLogout" Content="🚪 Déconnexion" 
+                            Style="{StaticResource MenuButtonStyle}" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

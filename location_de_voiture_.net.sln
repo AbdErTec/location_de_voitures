@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BackOffice", "BackOffice\BackOffice.csproj", "{C5A4226B-5DAB-477A-84B3-78C0CC68C8AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrontOffice", "FrontOffice\FrontOffice.csproj", "{20E932E6-41F4-4C14-A611-219BA72B36E9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{E66E6421-2974-41BE-A75E-FAB12323975C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C5A4226B-5DAB-477A-84B3-78C0CC68C8AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5A4226B-5DAB-477A-84B3-78C0CC68C8AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5A4226B-5DAB-477A-84B3-78C0CC68C8AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5A4226B-5DAB-477A-84B3-78C0CC68C8AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20E932E6-41F4-4C14-A611-219BA72B36E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20E932E6-41F4-4C14-A611-219BA72B36E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20E932E6-41F4-4C14-A611-219BA72B36E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20E932E6-41F4-4C14-A611-219BA72B36E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E66E6421-2974-41BE-A75E-FAB12323975C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E66E6421-2974-41BE-A75E-FAB12323975C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E66E6421-2974-41BE-A75E-FAB12323975C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E66E6421-2974-41BE-A75E-FAB12323975C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

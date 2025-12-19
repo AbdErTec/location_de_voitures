@@ -1,0 +1,79 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var connected = false;
+    if (HttpContextAccessor.HttpContext.Session.GetString("User_email") != null)
+    {
+        connected = true;}
+    ViewData["Title"] = "Technologie.NET - Location de voitures";
+    
+}
+@* @{ *@
+    @* if (connected == true) *@
+    @* { *@
+        <div class="conteneur" style="background-color: #2f2d33">
+            <div style="background-image: url('@Url.Content("~/conn_hero.jpg")'); background-position: center; background-size: cover; height: 100vh; width: 100%">
+                <div style="
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(60, 60, 60, 0.2);
+                    /*backdrop-filter: blur(1px);*/
+                    z-index: -1;
+                "></div>
+                <div class="d-flex flex-row">
+                    <div style="padding-top: 26vh; margin: 0 40px" class="text-light">
+                        <h1 style="font-family: 'Montserrat'; font-weight: Bold; font-size: 48px; max-width: 64%">Location de Voitures: Technologie dotNet</h1>
+                        <p style="margin-top: 20px; font-family: Montserrat; font-size: 16px; max-width: 28%"> Inscrivez-vous pour louer votre premiere voiture lol </p>
+                        @* <button class="btn btn-primary px-3 py-2 mt-2" style="font-size: 14px"> *@
+                            <a type="button"  style="color: white; z-index: 2;" class="button-hero"  asp-action="Index" asp-controller="Vehicule" >Voir tous les vehicules</a>
+                        @* </button> *@
+                    </div>    
+                    
+                    <div class="d-flex flex-column justify-content-center align-items-start" class="border-3" style="background-color: white; height: 60vh; width: 40% ; margin-top: 20vh; margin-right: 7vw;  padding: 50px ;box-shadow: 4px 8px 20px rgba(0,0,0,0.15);">
+                        
+                        <h2 style="font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 25px"> Prêt à prendre la route ?</h2>
+
+                        <p >Réservez votre véhicule en quelques clics — rapide, simple, et 100% en ligne.</p>
+                            <p class="text-muted" style="font-size: 14px"> Une fois la demande envoyée, il vous suffit d’attendre notre confirmation pour finaliser la location.
+                            .</p>
+                        
+                        @* <a href="/Reservation/Index" class="btn btn-primary">Test Reservation</a> *@
+
+                        <a style="text-decoration: none" asp-controller="Reservation" asp-action="Index" class="button-form" style="width: 100%; margin-top: 2vh;z-index: 1" >Reservez votre location</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+    }
+@*      *@
+@*     else { *@
+@*         $1$ if user is not logged in display welcome #1# *@
+@*         <div class="conteneur" style=" *@
+@*     position: relative; *@
+@*     width: 100%;        /* full viewport width */ *@
+@*     height: 100vh;       /* full viewport height */ *@
+@*     margin: 0; *@
+@*     /*padding: 0 ;!* remove any default margin *!*/ *@
+@*     background-image: url('@Url.Content("bg_hero2.jpg")');  *@
+@*     background-size: cover;       /* stretches while maintaining aspect ratio */ *@
+@*     background-position: center;  /* centers the image */ *@
+@*     /*background-repeat: no-repeat;*/ *@
+@* "> *@
+@*             <div class="container mx-4 text-light"> *@
+@*                 <div style="padding-top: 22vh"> *@
+@*                     <h1 style="font-family: 'Montserrat'; font-weight: Bold; font-size: 48px; max-width: 60%"> Location de Voitures: Technologie dotNet</h1> *@
+@*                     <p style="margin-top: 20px; font-family: Montserrat; font-size: 16px; max-width: 28%"> Inscrivez-vous pour louer votre premiere voiture lol </p> *@
+@*                     <button class="btn btn-primary px-3 py-2 mt-2" style="font-size: 16px"> *@
+@*                         <a style="text-decoration: none;  color: white;"  asp-action="Register" asp-controller="Auth" >S'inscrire &rarr;</a> *@
+@*                     </button> *@
+@*                 </div> *@
+@*             </div> *@
+@*             $1$ <h1 class="display-4">Welcome</h1> #1# *@
+@*             $1$ <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p> #1# *@
+@*         </div> *@
+@*     } *@
+@*      *@
+    
+}
